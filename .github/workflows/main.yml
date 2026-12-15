@@ -1,19 +1,39 @@
 name: Build LaTeX document
-on: [push]
+on:
+  push:
+    branches: [main]
+    paths-ignore:
+      - kanopkacv.pdf
+
+permissions:
+  contents: write
+
+concurrency:
+  group: build-cv
+  cancel-in-progress: true
+
 jobs:
   build_latex:
     runs-on: ubuntu-latest
     steps:
       - name: Set up Git repository
         uses: actions/checkout@v6
+
       - name: Compile LaTeX document
         uses: xu-cheng/latex-action@v4
         with:
           root_file: 00-cv.tex
-      - name: Upload PDF file
-        uses: actions/upload-artifact@v7
-        with:
-          name: kanopkacv.pdf
-          path: 00-cv.pdf
-          archive: false
-          overwrite: true
+
+      - name: Commit PDF to repo
+        run: |
+          mv 00-cv.pdf kanopkacv.pdf
+          git config user.name "Klint Kanopka"
+          git config user.email "klint.kanopka@gmail.com"
+          git add kanopkacv.pdf
+          if git diff --cached --quiet; then
+            echo "PDF unchanged, nothing to commit"
+            exit 0
+          fi
+          git commit -m "Build kanopkacv.pdf"
+          git pull --rebase
+          git push
