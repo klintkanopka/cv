@@ -15,3 +15,5 @@ jobs:
         with:
           name: kanopkacv.pdf
           path: 00-cv.pdf
+          archive: false
+          overwrite: true
