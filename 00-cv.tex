@@ -1,0 +1,107 @@
+%%%%%%%%%%%%%%%
+% This CV template is heavily borrowed from LianTze Lim
+% but modified to better fit with my academic preferences
+% Feel free to reshare freely.
+
+\documentclass[a4paper,skipsamekey,11pt,english]{curve}
+
+\PassOptionsToPackage{style=apa, sorting=ydnt, uniquename=init, defernumbers=true}{biblatex}
+
+\usepackage{cv-style}
+
+% If you need to further customize your biblatex setup e.g. with \DeclareFieldFormat etc please add them here AFTER loading settings.sty. For example, to remove the default "[Online] Available:" prefix before URLs when using the IEEE style:
+\DefineBibliographyStrings{english}{url={\textsc{url}}}
+
+%% Only needed if you want a Publication List
+\addbibresource{refs.bib}
+
+\newif\ifalltalks
+\alltalkstrue % use this if you want all talks
+%\alltalksfalse % use this if you want only selected talks
+
+\newif\ifphoto
+%\phototrue % yes photo
+\photofalse % no photo
+
+
+%% Specify your last name(s) and first name(s) (as given in the .bib) to automatically bold your own name in the publications list. 
+%% One caveat: You need to write \bibnamedelima where there's a space in your name for this to work properly; or write \bibnamedelimi if you use initials in the .bib
+% \mynames{Lim/Lian\bibnamedelima Tze}
+
+%% You can specify multiple names like this, especially if you have changed your name or if you need to highlight multiple authors. See items 6–9 in the example "Journal Articles" output.
+\mynames{Kanopka/Klint,
+  Kanopka/K.}
+\studentnames{Deng/Sophia,
+  Deng/S.,
+  Huang/Yuan,
+  Huang/Y., 
+  Lu/Yining,
+  Lu/Y.,
+  Perrett/George,
+  Perrett/G.,
+  Pizza/Jillian,
+  Pizza/J.,
+  Shen/Ruiting,
+  Shen/R.,
+  Siswandjo/Jasmine,
+  Siswandjo/J.,
+  Tang/Helen,
+  Tang/H.,
+  Zhang/Xiaoxuan,
+  Zhang/X.}
+%% MAKE SURE THERE IS NO SPACE AFTER THE FINAL NAME IN YOUR \mynames LIST
+
+% fonts
+\usepackage[T1]{fontenc}
+\usepackage[p,osf,swashQ]{cochineal}
+\usepackage{cabin}
+\usepackage[varqu,varl,scale=0.9]{zi4}
+
+% Change the page margins if you want
+% \geometry{left=1cm,right=1cm,top=1.5cm,bottom=1.5cm}
+
+% Change the colours if you want
+\definecolor{SwishLineColour}{HTML}{928475}
+\definecolor{MarkerColour}{HTML}{928475}
+
+% Change the item prefix marker if you want
+% \prefixmarker{$\diamond$}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+\leftheader{%
+  {\LARGE\bfseries\sffamily Klint Kanopka, Ph.D.}
+
+
+  \begin{tabular}{l l l}
+    \makefield{\faEnvelope[regular]}{\href{mailto:example@gmail.com}{\texttt{klint.kanopka@nyu.edu}}} &
+    \makefield{\faOrcid}{\href{https://orcid.org/0000-0003-3196-9538}{\texttt{0000-0003-3196-9538}}}&   
+    \makefield{\faGlobe}{\href{https://klintkanopka.com}{\texttt{klintkanopka.com}}}\\
+    \makefield{\faGithub}{\href{https://github.com/klintkanopka/}{\texttt{klintkanopka}}} &
+    \makefield{\faTwitter}{\href{https://twitter.com/klintkanopka}{\texttt{@klintkanopka}}} &
+    \makefield{\faCloud}{\href{https://bsky.app/profile/klint.bsky.social}{\texttt{klint@bsky.social}}} 
+  \end{tabular}
+}
+
+\rightheader{~}
+\ifphoto
+    \photo[r]{photo}
+    \photoscale{0.13}
+\fi
+
+\title{Curriculum Vitae}
+
+\begin{document}
+\makeheaders[c]
+
+
+\makerubric{01-appointments}
+\makerubric{02-education}
+\input{03-publications}
+\makerubric{04-grants}
+\makerubric{05-awards}
+\makerubric{06-teaching}
+\makerubric{07-service}
+
+\end{document}

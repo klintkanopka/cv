@@ -1,0 +1,26 @@
+%% Sometimes when a section can't be nicely modelled with the \entry[]... mechanism; hack our own
+\makerubrichead{Publications}\blankfootnote{$^\dagger$ denotes student collaborators}
+
+%% Assuming you've already given \addbibresource{own-bib.bib} in the main doc. Right? Right???
+\nocite{*}
+
+%% If you just want everything in one list
+% \printbibliography[heading={none}]
+
+\printbibliography[heading={subbibliography},title={Journal Articles},keyword={paper}]
+\printbibliography[heading={subbibliography},title={Book Chapters},keyword={bookchapter}]
+\printbibliography[heading={subbibliography},title={Conference Proceedings},keyword={confpaper}]
+\printbibliography[heading={subbibliography},title={Preprints},keyword={preprint}]
+\printbibliography[heading={subbibliography},title={Software Packages},keyword={software}]
+\printbibliography[heading={subbibliography},title={Policy Briefs},keyword={brief}]
+
+\ifalltalks
+    \makerubrichead{Presentations}
+    \printbibliography[heading={subbibliography},title={Invited Talks},keyword={invtalk}]
+    \printbibliography[heading={subbibliography},title={Conference Presentations},keyword={conftalk}]
+\else
+    \makerubrichead{Selected Presentations}
+    \printbibliography[heading={subbibliography},title={Invited Talks},keyword={invtalk},keyword={selected}]
+    \printbibliography[heading={subbibliography},title={Conference Presentations},keyword={conftalk},keyword={selected}]
+\fi
+
