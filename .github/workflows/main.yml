@@ -13,5 +13,5 @@ jobs:
       - name: Upload PDF file
         uses: actions/upload-artifact@v7
         with:
-          name: PDF
-          path: kanopkacv.pdf
+          name: kanopkacv.pdf
+          path: 00-cv.pdf
